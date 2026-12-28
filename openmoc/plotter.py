@@ -151,7 +151,7 @@ def plot_tracks(track_generator, get_figure=False, plot_3D=False):
     fig = plt.figure()
     fig.patch.set_facecolor('none')
     if plot_3D:
-        ax = fig.gca(projection = '3d')
+        ax = fig.add_subplot(projection='3d')
         for i in range(num_tracks):
             plt.plot(x[i*2:(i+1)*2], y[i*2:(i+1)*2], z[i*2:(i+1)*2],  'b-')
         if z.min() != z.max():
@@ -280,7 +280,7 @@ def plot_segments(track_generator, get_figure=False, plot_3D=False):
 
     # Create a color map corresponding to FSR IDs
     if plot_3D:
-        ax = fig.gca(projection = '3d')
+        ax = fig.add_subplot(projection='3d')
         for i in range(num_segments):
             cNorm  = colors.Normalize(vmin=0, vmax=max(color_map))
             scalarMap = cmx.ScalarMappable(norm=cNorm)
@@ -558,7 +558,7 @@ def plot_flat_source_regions(geometry, gridsize=250, xlim=None, ylim=None,
     cv.check_type('centroids', centroids, bool)
     cv.check_type('marker_type', marker_type, basestring)
     cv.check_value('marker_type', marker_type,
-                   tuple(matplotlib.markers.MarkerStyle().markers.keys()))
+                   tuple(matplotlib.markers.MarkerStyle.markers.keys()))
     cv.check_type('marker_size', marker_size, Real)
     cv.check_greater_than('marker_size', marker_size, 0)
 
@@ -926,7 +926,7 @@ def plot_energy_fluxes(solver, fsrs, group_bounds=None, norm=True,
             py_printf('ERROR', 'Unable to plot the flux vs. energy since ' +
                       'the group bounds are not monotonically increasing')
     else:
-        group_bounds = np.arange(num_groups+1, dtype=np.int)
+        group_bounds = np.arange(num_groups+1, dtype=int)
         loglog = False
 
     py_printf('NORMAL', 'Plotting the scalar fluxes vs. energy...')
@@ -1477,7 +1477,7 @@ def plot_quadrature(solver, get_figure=False):
     # Make a 3D figure
     fig = plt.figure()
     fig.patch.set_facecolor('none')
-    ax = fig.gca(projection ='3d')
+    ax = fig.add_subplot(projection='3d')
 
     # Plot a wire mesh on one octant of the unit sphere
     u = np.linspace(0, np.pi/2.0, 100)

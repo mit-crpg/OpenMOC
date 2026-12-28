@@ -112,9 +112,9 @@ lat_x = (fuel_x - root_universe.getMinX()) / width_x
 lat_y = (fuel_y - root_universe.getMinY()) / width_y
 lat_z = (root_universe.getMaxZ() - fuel_z) / width_z
 
-for k in np.arange(lat_z[1], lat_z[0], dtype=np.int):
-  for j in np.arange(lat_y[0], lat_y[1], dtype=np.int):
-    for i in np.arange(lat_x[0], lat_x[1], dtype=np.int):
+for k in np.arange(lat_z[1], lat_z[0], dtype=int):
+  for j in np.arange(lat_y[0], lat_y[1], dtype=int):
+    for i in np.arange(lat_x[0], lat_x[1], dtype=int):
       universes[k][j][i] = fuel_univ
 
 log.py_printf('NORMAL', 'Creating a {0}x{1}x{2} lattice...'.\
