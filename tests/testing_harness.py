@@ -350,7 +350,7 @@ class PlottingTestHarness(TestHarness):
             # Open test image and resize to that of the true image with PIL
             img1 = Image.open('test-{0}.png'.format(i))
             img2 = Image.open('true-{0}.png'.format(i))
-            img1 = ImageOps.fit(img1, img2.size, Image.ANTIALIAS)
+            img1 = ImageOps.fit(img1, img2.size, Image.LANCZOS)
 
             # Compute distance between each image in RGB space
             distance = self._compare_images(img1, img2)
